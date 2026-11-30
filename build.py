@@ -56,7 +56,7 @@ for i,(id_,date,title,anchor,img,rows) in enumerate(ALL):
 OPEN=[
 ('Louvre, Fri Dec 4, 11:00 AM','Decide and buy in Paris at '+L('ticket.louvre.fr','https://ticket.louvre.fr/en')+'. Timed entry required; tickets are non-refundable and non-exchangeable. €32 per adult (€64 for two). Check on arrival day — morning slots can fill a few days ahead. Friday hours 9 AM–9 PM; closed Tuesdays. The Thursday 11 AM option no longer fits.'),
 ('Lunch and Louboutin shopping, Thu Dec 3','Lunch at Judy Rousseau around 11:30 AM (walk-in), then the rue Jean-Jacques Rousseau flagships and the Saint-Honoré boutique from about 12:30 PM; leave by 3:00 for the Eiffel Tower. Bring passports for the tax-free form; validate at Gare du Nord before the Dec 7 Eurostar.'),
-('Galeries Lafayette, Fri Dec 4','About 2:30–4:30 PM at 40 Boulevard Haussmann (tax-refund desk). Bring passports if you shop.'),
+('Galeries Lafayette and Printemps, Fri Dec 4','About 2:00–5:30 PM at Galeries Lafayette, 40 Boulevard Haussmann (tax-refund desk), and Printemps Haussmann next door at 64 Boulevard Haussmann. Both have rooftop terraces and Christmas windows. Bring passports if you shop.'),
 ('Tower Bridge + Coppa Club, Wed Dec 9','Tower Bridge Exhibition tickets (late morning), then lunch at Coppa Club Tower Bridge ~12:30 PM; book an igloo ahead if you want one.'),
 ('Paris activities and dinners','Catacombs, Versailles palace tickets, and the other Paris dinner tables (Gordon Ramsay au Trianon is booked). The optional Thursday 5 PM Seine cruise no longer fits with the Eiffel Tower visit.'),
 ('Airport transfers','Hotel → Heathrow Dec 10 (Tube or taxi on the day).'),
