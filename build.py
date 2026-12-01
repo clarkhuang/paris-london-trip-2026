@@ -33,32 +33,29 @@ PARIS=[(a,b,c,d,e,[(t,v.replace('<em>Flight details in the United app.</em>','<s
 ALL=PARIS+NEW
 nav=''.join(f'<a href="#{d[0]}">{d[1][:3]} {d[1].split()[-1]}</a>' for d in ALL)
 EXTRA={'nov30':'<figure><img src="img/sacre.jpg" alt="Sacré-Cœur"><figcaption>Sacré-Cœur, Montmartre</figcaption></figure>',
-'dec1':'<figure><img src="img/montorgueil.jpg" alt="Rue Montorgueil"><figcaption>The Montorgueil quarter, home of Baguette</figcaption></figure>',
+'dec3':'<figure><img src="img/catacombs.jpg" alt="Catacombes de Paris"><figcaption>The Catacombes de Paris, Denfert-Rochereau</figcaption></figure>',
 'dec2':'<figure><img src="img/trianon.jpg" alt="Trianon Palace"><figcaption>Trianon Palace, home of Gordon Ramsay au Trianon</figcaption></figure>',
 'dec6':'<figure><img src="img/rennes.jpg" alt="Rennes station"><figcaption>A train at Rennes station, where the car is picked up and returned</figcaption></figure>'}
 EXTRA['dec5']=EXTRA.get('dec5','')
 BK='<span class="badge booked">Booked</span>'; OP='<span class="badge open">Open</span>'
-BOOKED={('dec5','Afternoon'),('dec6','Afternoon'),('dec7','Morning'),('dec5','Morning'),('dec6','Evening'),('nov28','Afternoon'),('nov28','Evening'),('nov29','Morning'),('nov30','Evening'),('dec2','Evening'),('dec3','Evening'),('dec7','Evening'),('dec10','Afternoon'),('dec10','Evening')}
-SNOTE={('nov29','Morning'):'Private transfer booked',('nov29','Afternoon'):'Le Cinq Codet booked; activities open',('nov30','Evening'):'Dinner &amp; show confirmed',('dec2','Evening'):'Dinner booked',('dec3','Evening'):'Eiffel Tower tickets confirmed',('dec5','Morning'):'Le Cinq Codet + TGV booked; taxi open',('dec5','Afternoon'):'Relais + car booked',('dec6','Evening'):'TGV + Mademoiselle booked; taxi open',('dec7','Afternoon'):'W London booked; taxi open',('dec10','Morning'):'W London booked; transfer open'}
+BOOKED={('dec5','Afternoon'),('dec6','Afternoon'),('dec7','Morning'),('dec5','Morning'),('dec6','Evening'),('nov28','Afternoon'),('nov28','Evening'),('nov29','Morning'),('nov30','Evening'),('dec2','Evening'),('dec3','Afternoon'),('dec3','Evening'),('dec7','Evening'),('dec10','Afternoon'),('dec10','Evening')}
+SNOTE={('nov29','Morning'):'Private transfer booked',('nov29','Afternoon'):'Le Cinq Codet booked; activities open',('nov30','Evening'):'Dinner &amp; show confirmed',('dec2','Evening'):'Dinner booked',('dec3','Afternoon'):'Catacombs tickets held',('dec3','Evening'):'Eiffel Tower tickets confirmed',('dec5','Morning'):'Le Cinq Codet + TGV booked; taxi open',('dec5','Afternoon'):'Relais + car booked',('dec6','Evening'):'TGV + Mademoiselle booked; taxi open',('dec7','Afternoon'):'W London booked; taxi open',('dec10','Morning'):'W London booked; transfer open'}
 def bdg(d,t):
   b=BK if (d,t) in BOOKED else OP
   n=SNOTE.get((d,t))
   return b+(f'<span class="bnote">{n}</span>' if n else '')
-OPT_LOUVRE='<div class="opts"><h3>Louvre: Friday morning only '+OP+'</h3><p>Timed entry at 11:00 AM on Fri Dec 4 (~2–2.5 hrs). Thursday is now lunch, Louboutin shopping and the Eiffel Tower, so the Thursday 11 AM slot no longer fits. Official tickets at '+L('ticket.louvre.fr','https://ticket.louvre.fr/en')+'. Timed entry required; tickets are non-refundable and non-exchangeable. €32 per adult (€64 for two). Decide and buy in Paris — check on arrival day, since morning slots can fill a few days ahead. Friday hours 9 AM–9 PM; closed Tuesdays.</p></div>'
-
 days=''
 for i,(id_,date,title,anchor,img,rows) in enumerate(ALL):
   new=id_ in [d[0] for d in NEW]
   ban=''
   tr=''.join(f'<tr><th>{t}<br>{bdg(id_,t)}</th><td>{v}</td></tr>' for t,v in rows)
-  extra=(OPT_LOUVRE if id_=='dec4' else '')+EXTRA.get(id_,"")
+  extra=EXTRA.get(id_,"")
   days+=f'<section class="day{" new" if new else ""}" id="{id_}"><div class="dhead"><span class="num">Day {i}</span>{ban}<h2>{date} · {title}</h2><p class="anchor">Anchor: {anchor}</p></div><figure class="lead"><img src="img/{img}.jpg" alt="{title}"></figure><table>{tr}</table><div class="extra">{extra}</div></section>'
 OPEN=[
-('Louvre, Fri Dec 4, 11:00 AM','Decide and buy in Paris at '+L('ticket.louvre.fr','https://ticket.louvre.fr/en')+'. Timed entry required; tickets are non-refundable and non-exchangeable. €32 per adult (€64 for two). Check on arrival day — morning slots can fill a few days ahead. Friday hours 9 AM–9 PM; closed Tuesdays. The Thursday 11 AM option no longer fits.'),
-('Lunch and Louboutin shopping, Thu Dec 3','Lunch at Judy Rousseau around 11:30 AM (walk-in), then the rue Jean-Jacques Rousseau flagships and the Saint-Honoré boutique from about 12:30 PM; leave by 3:00 for the Eiffel Tower. Bring passports for the tax-free form; validate at Gare du Nord before the Dec 7 Eurostar.'),
-('Galeries Lafayette and Printemps, Fri Dec 4','About 2:00–5:30 PM at Galeries Lafayette, 40 Boulevard Haussmann (tax-refund desk), and Printemps Haussmann next door at 64 Boulevard Haussmann. Both have rooftop terraces and Christmas windows. Bring passports if you shop.'),
+('Galeries Lafayette and Printemps, Tue Dec 1','About 2:00–5:30 PM at Galeries Lafayette, 40 Boulevard Haussmann (tax-refund desk), and Printemps Haussmann next door at 64 Boulevard Haussmann. Both have rooftop terraces and Christmas windows. Bring passports if you shop.'),
+('Lunch at Judy Rousseau, Thu Dec 3','Walk-in lunch around 11:30 AM, then a taxi to the Catacombs for the 2:00 PM timed entry. Leave the café around 1:15 PM.'),
 ('Tower Bridge + Coppa Club, Wed Dec 9','Tower Bridge Exhibition tickets (late morning), then lunch at Coppa Club Tower Bridge ~12:30 PM; book an igloo ahead if you want one.'),
-('Paris activities and dinners','Catacombs, Versailles palace tickets, and the other Paris dinner tables (Gordon Ramsay au Trianon is booked). The optional Thursday 5 PM Seine cruise no longer fits with the Eiffel Tower visit.'),
+('Paris activities and dinners','Versailles palace tickets and the other Paris dinner tables (Gordon Ramsay au Trianon is booked). The Louvre is skipped. The optional Thursday 5 PM Seine cruise no longer fits with the Eiffel Tower visit.'),
 ('Airport transfers','Hotel → Heathrow Dec 10 (Tube or taxi on the day).'),
 ('London sights','Churchill War Rooms or Tower of London, Christmas at Kew (Tue Dec 8), Tower Bridge Exhibition and Winter Wonderland (Wed Dec 9). Bayeux Tapestry at the British Museum is sold out (check for returns).')]
 op=''.join(f'<tr><td class="by">{OP} {a}</td><td>{b}</td></tr>' for a,b in OPEN)
@@ -67,7 +64,8 @@ BKL=[('Flights out, Sat Nov 28','UA5867 Traverse City 2:18 PM → O\'Hare 2:55 P
 ('Eurostar, Mon Dec 7','Eurostar 9027 Paris Gare du Nord 12:08 PM → London St Pancras 1:30 PM, Eurostar Plus, seats together, ~$500 for two (estimate). Tickets in the Eurostar app after both enter passport details (Advance Passenger Information). Free change up to 1 hour before.'),
 ('Sixt car, Rennes station, Dec 5 – 6','VW T-Roc automatic or similar, ~€115 estimate, paid at pickup. Pick up Sat 2:30 PM at the station desk; return Sun 3:30 PM to level 7 of the Effia Gare Nord car park (key box after hours). Free cancellation until pickup.'),
 ('Paris hotel, Sun Dec 6','Hôtel Mademoiselle, Paris 10e, ~100 m from Gare du Nord. Allure Deluxe king, breakfast and spa access (until 10:30 AM) included; pay at the hotel (~€170 estimate). Flexible: free cancellation until 11:59 PM Paris time Dec 4.'),
-('London hotel, Dec 7 – 10','W London, 10 Wardour Street, Leicester Square, London W1D 6QF, Standard King (birthday noted, upgrade requested).'),('Eiffel Tower, Thu Dec 3','4:00–6:00 PM, stairs to the 2nd floor then the elevator to the top. Two adult tickets; arrive around 3:30 PM for security. Show the PDF from the confirmation email or a printout (not Apple Wallet), and bring ID. Sunset ~4:55 PM; the Tower sparkles at 5:00.'),
+('London hotel, Dec 7 – 10','W London, 10 Wardour Street, Leicester Square, London W1D 6QF, Standard King (birthday noted, upgrade requested).'),('Catacombs, Thu Dec 3','2:00 PM timed entry at 1 Avenue du Colonel Henri Rol-Tanguy, 75014 (Denfert-Rochereau). About an hour, stairs, around 14 °C, no big bags. Tickets are held for 2 PM; show the ticket or QR from the confirmation. Taxi afterward to the Eiffel Tower, arriving around 3:30 PM.'),
+('Eiffel Tower, Thu Dec 3','4:00–6:00 PM, stairs to the 2nd floor then the elevator to the top. Two adult tickets; arrive around 3:30 PM for security. Show the PDF from the confirmation email or a printout (not Apple Wallet), and bring ID. Sunset ~4:55 PM; the Tower sparkles at 5:00.'),
 ('Gordon Ramsay au Trianon, Wed Dec 2','7:30 PM dinner for two, standard seating, at the Waldorf Astoria Versailles – Trianon Palace. Menus are chosen on the night: 5-course Découverte €169 or 7-course Dégustation €199 per person, before wine. Smart attire required; men\'s shorts and sportswear are not accepted. Allow ~45 minutes from Paris by taxi or RER C. Free cancellation or changes until 7:30 PM Paris time on Sun Nov 29.'),
 ('Birthday dinner, Mon Dec 7','Gymkhana, 42 Albemarle St, Mayfair, 9:15 PM (asked for earlier). Smart casual.'),('Moulin Rouge, Mon Nov 30','Dinner &amp; Show: doors 6:45 PM, dinner 7 PM, Féerie 9 PM. Clark: Toulouse-Lautrec; Jenny: vegan. Half a bottle of Champagne per person. Tickets via the confirmation email (PDF or mobile wallet); seating allocated on arrival.'),('Flights home, Thu Dec 10','UA928 Heathrow T2 1:35 PM → O\'Hare 4:55 PM (4D/5F); UA2304 O\'Hare 7:45 PM → Traverse City 9:59 PM (First, 2E/2F).')]
 bk=''.join(f'<tr><td class="by">{BK} {a}</td><td>{b}</td></tr>' for a,b in BKL)
